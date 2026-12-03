@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.json
+
+rate_limiter:
+    limiters:
+        insurance_cost:
+            policy: token_bucket
+            limit: 30
+            lock_factory: null
+            rate:
+                interval: '1 minute'
+                amount: 30
+
+when@test:
+    rate_limiter:
+        limiters:
+            insurance_cost:
+                policy: token_bucket
+                limit: 5
+                lock_factory: null
+                rate:
+                    interval: '1 minute'
+                    amount: 5

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.json
+
+http_client:
+    scoped_clients:
+        cbr:
+            base_uri: '%env(CBR_BASE_URI)%'
+            timeout: 5
+            max_duration: 8
+            headers:
+                Accept: 'application/xml, text/xml'
+            retry_failed:
+                max_retries: 2
+                delay: 200
+                multiplier: 2
+                max_delay: 1000
+                http_codes:
+                    0: ['GET']
+                    502: ['GET']
+                    503: ['GET']
+                    504: ['GET']
+
+when@test:
+    http_client:
+        scoped_clients:
+            cbr:
+                mock_response_factory: App\Tests\Double\CbrExchangeFixture

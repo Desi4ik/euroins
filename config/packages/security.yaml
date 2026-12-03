@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.json
+
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    providers:
+        users_in_memory: { memory: null }
+
+    firewalls:
+        dev:
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
+            security: false
+        access_keys:
+            pattern: ^/api/v1/access-keys
+            stateless: true
+            provider: users_in_memory
+            custom_authenticators:
+                - App\Infrastructure\Security\AdminTokenAuthenticator
+        insurance_api:
+            pattern: ^/api/v1/insurance
+            stateless: true
+            provider: users_in_memory
+            custom_authenticators:
+                - App\Infrastructure\Security\ApiKeyAuthenticator
+        main:
+            lazy: true
+            provider: users_in_memory
+
+    access_control:
+        - { path: ^/api/v1/access-keys, roles: ROLE_ADMIN }
+        - { path: ^/api/v1/insurance, roles: ROLE_API }

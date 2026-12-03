@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+            - '../src/Migrations/'
+
+    # Один файл config/insurance_cost.php и для ядра, и для отсева до ядра.
+    App\Domain\InsuranceCost\InsuranceCostConfig:
+        factory: ['App\Domain\InsuranceCost\InsuranceCostConfig', 'fromFile']
+
+    Symfony\Component\Clock\NativeClock:
+        arguments:
+            $timezone: Europe/Moscow
+
+    Symfony\Component\Clock\ClockInterface: '@Symfony\Component\Clock\NativeClock'
+    Psr\Clock\ClockInterface: '@Symfony\Component\Clock\NativeClock'
